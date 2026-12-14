@@ -1,0 +1,52 @@
+{
+  "started_utc": "2026-12-13T02:01:30.146219+00:00",
+  "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+  "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+  "source_sha256": "64d8ca7050d9e47837e3a07b286744b98152a5178b8c7fc6ea553c4585fdf708",
+  "control": "Repeated fixed non-benchmark text; no task accuracy or prompt selection",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "checks": [
+    {
+      "batch_size": 1,
+      "prefill_tokens": 2048,
+      "cached_decode_tokens": 1,
+      "seconds": 4.33437899989076,
+      "peak_allocated_bytes": 7786110464,
+      "peak_reserved_bytes": 7837057024,
+      "passed": true
+    },
+    {
+      "batch_size": 2,
+      "prefill_tokens": 2048,
+      "cached_decode_tokens": 1,
+      "seconds": 48.8164377999492,
+      "peak_allocated_bytes": 9094798848,
+      "peak_reserved_bytes": 9170845696,
+      "passed": true
+    },
+    {
+      "task": "controlled_ppl_2048",
+      "nll_sum": 1328.3818775973632,
+      "target_count": 2047,
+      "seconds": 2.038808900048025,
+      "peak_allocated_bytes": 7559606272,
+      "peak_reserved_bytes": 7635730432,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "parameter_bytes": 6425499648,
+  "dtype": [
+    "torch.float16"
+  ],
+  "device": [
+    "cuda:0"
+  ],
+  "completed_utc": "2026-12-13T02:02:41.584236+00:00",
+  "interpretation": {
+    "batch_size_selected": 1,
+    "batch_two_resident_fit_claimed": false,
+    "reason": "Batch two allocated 9,094,798,848 bytes, exceeding the 8 GB physical GPU despite completing on Windows. Batch one allocated 7,786,110,464 bytes. Automatic OS paging is not excluded.",
+    "test_accuracy_used_to_select_batch": false
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "experiment_id": "e1b-3b-group-size-v1",
+  "source_run": "e1b-3b-group-size-v1-8d771ce95c08",
+  "kind": "public observation-level projection of recorded local raw JSONL",
+  "values_preserved": "All included values, generated completions and output token IDs are unchanged.",
+  "omitted": [
+    "copied benchmark prompts",
+    "input/context token IDs",
+    "ARC choice text",
+    "batch timing exports",
+    "run state and machine/controller logs",
+    "private source snapshots"
+  ],
+  "source_jsonl": {
+    "fp16-gsm.jsonl": {
+      "sha256": "8a6e0b3b80b789ac773758381d0600f4dd1735d210ac152e58b0f44d9e473e8d",
+      "rows": 200,
+      "export": "gsm.jsonl"
+    },
+    "fp16-wikitext.jsonl": {
+      "sha256": "6894415ab5ac5ec883a3bb030617a1d53fe53287f0b4b0041267a87e501e5398",
+      "rows": 142,
+      "export": "wikitext.jsonl"
+    },
+    "g128-gsm.jsonl": {
+      "sha256": "c1cccaaddc19a5994c45f4dd1a4335f97ce32031ccdcff37f6106ec5fde3bfad",
+      "rows": 200,
+      "export": "gsm.jsonl"
+    },
+    "g128-wikitext.jsonl": {
+      "sha256": "35858e2ac2b7d589e167ecde9b970ca7f230bf8035a17564e1727984b802d75e",
+      "rows": 142,
+      "export": "wikitext.jsonl"
+    },
+    "g32-gsm.jsonl": {
+      "sha256": "795d32734bee0a77c3059061fa38c8679d2feff1f3abc8213d1ba56ae22b10ec",
+      "rows": 200,
+      "export": "gsm.jsonl"
+    },
+    "g32-wikitext.jsonl": {
+      "sha256": "67404a42f0a10be2ab24b8e59c61bdb71452003f6feb25b749649fcf8900134c",
+      "rows": 142,
+      "export": "wikitext.jsonl"
+    },
+    "g64-gsm.jsonl": {
+      "sha256": "1c991ce9a871611ea0a00ef16b27420fbcb778eeac3a1633e98eb26f5c787f7c",
+      "rows": 200,
+      "export": "gsm.jsonl"
+    },
+    "g64-wikitext.jsonl": {
+      "sha256": "95e89914f57292ececf81134eb50a6baf03996578da62b01dc895a73c3f6bc6e",
+      "rows": 142,
+      "export": "wikitext.jsonl"
+    }
+  },
+  "exports": {
+    "gsm.jsonl": {
+      "sha256": "98865fa00be2a3e7063a235e89e81bb07fbe6f3d8d232f5479803dba69709b07",
+      "rows": 800,
+      "fields": [
+        "variant",
+        "example_id",
+        "row_index",
+        "question_sha256",
+        "gold",
+        "prediction",
+        "correct",
+        "parse_valid",
+        "termination",
+        "generated_tokens",
+        "batch_id",
+        "output_token_ids",
+        "completion"
+      ]
+    },
+    "wikitext.jsonl": {
+      "sha256": "b6e73c0b4f8cdb7a0a60b54a7610ed2093d1675791b6e65a9bb4e390a2a5c9b6",
+      "rows": 568,
+      "fields": [
+        "variant",
+        "window_id",
+        "start",
+        "nll_sum",
+        "target_count"
+      ]
+    }
+  },
+  "provenance_sha256": "d2d204b6e0d4967a666f453b2c8faeb9716a4c0799e24cebc447040bc31dbb07",
+  "export_script_sha256": "8c6df6af80e4604f9c11ec1470c006c0f04f288dd75c7c603b1d6019242a2dbd"
+}

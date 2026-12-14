@@ -1,0 +1,757 @@
+{
+  "experiment_id": "pilot-1b-rtn-v1",
+  "classification": "exploratory_1b_pilot_not_formal_e1",
+  "config": {
+    "experiment_id": "pilot-1b-rtn-v1",
+    "model_id": "meta-llama/Llama-3.2-1B-Instruct",
+    "model_revision": "9213176726f574b556790deb65791e0c5aa438b6",
+    "dtype": "float16",
+    "variants": [
+      "fp16",
+      4,
+      2
+    ],
+    "seed": 20261210,
+    "group_size": 128,
+    "rows_per_chunk": 128,
+    "attention_implementation": "sdpa",
+    "arc": {
+      "dataset": "allenai/ai2_arc",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "subset": "ARC-Challenge",
+      "split": "test",
+      "n": 128,
+      "primary_score": "mean_continuation_log_probability_per_token",
+      "secondary_score": "summed_continuation_log_probability"
+    },
+    "gsm": {
+      "dataset": "openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "subset": "main",
+      "split": "test",
+      "n": 64,
+      "max_new_tokens": 512,
+      "batch_size": 4,
+      "shots": 0,
+      "primary_score": "strict_terminal_marker_numeric_exact_match"
+    },
+    "wikitext": {
+      "dataset": "Salesforce/wikitext",
+      "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "subset": "wikitext-2-raw-v1",
+      "split": "test",
+      "token_limit": 16384,
+      "window_length": 2048,
+      "stride": 2048,
+      "lm_head_chunk_tokens": 64
+    },
+    "analysis": {
+      "paired_bootstrap_resamples": 1000,
+      "confidence_level": 0.95,
+      "minimum_baseline_correct_for_recovery": 10,
+      "thresholds_percent": [
+        95,
+        90
+      ],
+      "interpretation": "exploratory_no_multiplicity_adjustment_no_predictor_validation"
+    }
+  },
+  "manifest_sha256": "96cfb9c64b2b7d227c7e121ef90c3d6544362680b91ebf591ae654c44d377409",
+  "protocol_sha256": "3a3a6e00e543ad0051e737f1b7f6552af513df900bd545c8ac75d888db656109",
+  "run_started_utc": "2026-12-12T23:22:34.213929+00:00",
+  "run_completed_utc": "2026-12-12T23:33:20.793366+00:00",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "cuda_runtime": "12.8",
+    "driver": "621.47",
+    "versions": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.27.0",
+      "datasets": "5.2.0",
+      "numpy": "2.5.5",
+      "accelerate": "1.16.0"
+    }
+  },
+  "run_source_sha256": {
+    "scripts/run_pilot.py": "0b5c035afb900bb823ded52601ec92e490feba5b96bd7919d73827948cf74d30",
+    "scripts/run_rtn_smoke.py": "8acc228367f7b348946256eddd1f34012a6a94dbcd05c1ec63e418325c553e9b",
+    "src/quantization/rtn.py": "434c0ed7fb6c9b62311a68803bab2a24522ef266aff7f0862ba6310e5cf00dfe",
+    "src/quantization/__init__.py": "f5b5bc0685da56868f8898a8a953ee32efb1ccb7b5e5181ae471e6c9f8c2ad59",
+    "src/evaluation/benchmarks.py": "4952bec1f6a88a0d0a6ead8104ad155225e93bbb803610521d0ddddb2582085e",
+    "src/evaluation/scoring.py": "90ab81624abaa3d41ae48c2529efb80ed64f0153a13b8de9cb17bbc64630c7c6",
+    "src/analysis/paired.py": "ca4e244fdfd70fc50f6dc025c298c92f75b061e075839aeadc74ab23d5e51469",
+    "scripts/prepare_pilot.py": "0a4ee68c4e078327d7d5ced387162482891e70b905ae5e864fb28132ba8c859b",
+    "tests/test_metrics.py": "79d605dd6aa233d4b8df36d20b09caa1d148d292f060b509c58a090ca9787dfa",
+    "tests/test_rtn.py": "2dc7a13f17751cf1d41bbee5511af4a96f4c03800980221991cc2f2b10886ba7"
+  },
+  "analysis_source_sha256": {
+    "scripts/analyze_pilot.py": "71817701a3d966a259ec4fb95b3455a90a938efd7846b7cea2d1e575a6a04370",
+    "src/analysis/paired.py": "ca4e244fdfd70fc50f6dc025c298c92f75b061e075839aeadc74ab23d5e51469",
+    "src/evaluation/benchmarks.py": "09360c5fd4492e4546bbfd19a01bb2d014fb3052c0c3a3886c4560063420af11"
+  },
+  "numeric_scoring_audit": {
+    "reason": "Use fixed-point decimal formatting and string trimming to avoid Decimal context rounding on extremely long numeric completions.",
+    "raw_completions_preserved": true,
+    "rescored_all_gsm_completions": true,
+    "changed_predictions": []
+  },
+  "integrity": {
+    "checkpoint_file_unchanged": true,
+    "independently_identical_initial_states": true,
+    "excluded_state_unchanged": true,
+    "model_state_unchanged_during_evaluation": true,
+    "real_model_ppl_integration_check": {
+      "targets": 63,
+      "optimized_nll_sum": 228.64627790579107,
+      "direct_nll_sum": 228.64627790579107,
+      "passed": true
+    }
+  },
+  "variants": {
+    "fp16": {
+      "arc_primary": {
+        "score": 0.4375,
+        "ci95": [
+          0.3515625,
+          0.5234375
+        ],
+        "n": 128
+      },
+      "arc_summed_secondary": {
+        "score": 0.34375,
+        "ci95": [
+          0.2654296875,
+          0.4296875
+        ],
+        "n": 128
+      },
+      "gsm_exact_match": {
+        "score": 0.265625,
+        "ci95": [
+          0.15625,
+          0.375
+        ],
+        "n": 64
+      },
+      "gsm_parse_invalid": 26,
+      "gsm_token_limit": 2,
+      "gsm_generated_tokens": 12580,
+      "wikitext": {
+        "ppl": 12.57456062887981,
+        "ci95": [
+          10.360154340683172,
+          15.34731659541152
+        ],
+        "nll_sum": 41458.722496739654,
+        "target_count": 16376,
+        "windows": 8
+      },
+      "parameter_bytes": 2471628800,
+      "quantization": null,
+      "diagnostics": {
+        "wikitext": {
+          "completed": true,
+          "windows": 8,
+          "seconds": 5.845547200064175,
+          "peak_allocated_bytes": 3844840960
+        },
+        "arc": {
+          "completed": true,
+          "examples": 128,
+          "seconds": 21.00540660007391,
+          "peak_allocated_bytes": 2540864000
+        },
+        "gsm": {
+          "completed": true,
+          "examples": 64,
+          "seconds": 136.25553419999778,
+          "peak_allocated_bytes": 2602905088
+        }
+      }
+    },
+    "4": {
+      "arc_primary": {
+        "score": 0.4140625,
+        "ci95": [
+          0.3359375,
+          0.5
+        ],
+        "n": 128
+      },
+      "arc_summed_secondary": {
+        "score": 0.3046875,
+        "ci95": [
+          0.2265625,
+          0.3830078124999998
+        ],
+        "n": 128
+      },
+      "gsm_exact_match": {
+        "score": 0.296875,
+        "ci95": [
+          0.1875,
+          0.40625
+        ],
+        "n": 64
+      },
+      "gsm_parse_invalid": 10,
+      "gsm_token_limit": 4,
+      "gsm_generated_tokens": 13230,
+      "wikitext": {
+        "ppl": 15.93412515643109,
+        "ci95": [
+          13.200034310026792,
+          19.25719539557788
+        ],
+        "nll_sum": 45336.350834824436,
+        "target_count": 16376,
+        "windows": 8
+      },
+      "parameter_bytes": 2471628800,
+      "quantization": {
+        "bits": 4,
+        "group_size": 128,
+        "rows_per_chunk": 128,
+        "group_axis": "input_features_last_dimension",
+        "zero_included_in_range": true,
+        "rounding": "ties_to_even_before_adding_zero_point",
+        "storage": "floating_point_fake_quantization",
+        "quantized_parameters": 973078528,
+        "total_unique_parameters": 1235814400,
+        "quantized_names": [
+          "model.layers.0.self_attn.q_proj.weight",
+          "model.layers.0.self_attn.k_proj.weight",
+          "model.layers.0.self_attn.v_proj.weight",
+          "model.layers.0.self_attn.o_proj.weight",
+          "model.layers.0.mlp.gate_proj.weight",
+          "model.layers.0.mlp.up_proj.weight",
+          "model.layers.0.mlp.down_proj.weight",
+          "model.layers.1.self_attn.q_proj.weight",
+          "model.layers.1.self_attn.k_proj.weight",
+          "model.layers.1.self_attn.v_proj.weight",
+          "model.layers.1.self_attn.o_proj.weight",
+          "model.layers.1.mlp.gate_proj.weight",
+          "model.layers.1.mlp.up_proj.weight",
+          "model.layers.1.mlp.down_proj.weight",
+          "model.layers.2.self_attn.q_proj.weight",
+          "model.layers.2.self_attn.k_proj.weight",
+          "model.layers.2.self_attn.v_proj.weight",
+          "model.layers.2.self_attn.o_proj.weight",
+          "model.layers.2.mlp.gate_proj.weight",
+          "model.layers.2.mlp.up_proj.weight",
+          "model.layers.2.mlp.down_proj.weight",
+          "model.layers.3.self_attn.q_proj.weight",
+          "model.layers.3.self_attn.k_proj.weight",
+          "model.layers.3.self_attn.v_proj.weight",
+          "model.layers.3.self_attn.o_proj.weight",
+          "model.layers.3.mlp.gate_proj.weight",
+          "model.layers.3.mlp.up_proj.weight",
+          "model.layers.3.mlp.down_proj.weight",
+          "model.layers.4.self_attn.q_proj.weight",
+          "model.layers.4.self_attn.k_proj.weight",
+          "model.layers.4.self_attn.v_proj.weight",
+          "model.layers.4.self_attn.o_proj.weight",
+          "model.layers.4.mlp.gate_proj.weight",
+          "model.layers.4.mlp.up_proj.weight",
+          "model.layers.4.mlp.down_proj.weight",
+          "model.layers.5.self_attn.q_proj.weight",
+          "model.layers.5.self_attn.k_proj.weight",
+          "model.layers.5.self_attn.v_proj.weight",
+          "model.layers.5.self_attn.o_proj.weight",
+          "model.layers.5.mlp.gate_proj.weight",
+          "model.layers.5.mlp.up_proj.weight",
+          "model.layers.5.mlp.down_proj.weight",
+          "model.layers.6.self_attn.q_proj.weight",
+          "model.layers.6.self_attn.k_proj.weight",
+          "model.layers.6.self_attn.v_proj.weight",
+          "model.layers.6.self_attn.o_proj.weight",
+          "model.layers.6.mlp.gate_proj.weight",
+          "model.layers.6.mlp.up_proj.weight",
+          "model.layers.6.mlp.down_proj.weight",
+          "model.layers.7.self_attn.q_proj.weight",
+          "model.layers.7.self_attn.k_proj.weight",
+          "model.layers.7.self_attn.v_proj.weight",
+          "model.layers.7.self_attn.o_proj.weight",
+          "model.layers.7.mlp.gate_proj.weight",
+          "model.layers.7.mlp.up_proj.weight",
+          "model.layers.7.mlp.down_proj.weight",
+          "model.layers.8.self_attn.q_proj.weight",
+          "model.layers.8.self_attn.k_proj.weight",
+          "model.layers.8.self_attn.v_proj.weight",
+          "model.layers.8.self_attn.o_proj.weight",
+          "model.layers.8.mlp.gate_proj.weight",
+          "model.layers.8.mlp.up_proj.weight",
+          "model.layers.8.mlp.down_proj.weight",
+          "model.layers.9.self_attn.q_proj.weight",
+          "model.layers.9.self_attn.k_proj.weight",
+          "model.layers.9.self_attn.v_proj.weight",
+          "model.layers.9.self_attn.o_proj.weight",
+          "model.layers.9.mlp.gate_proj.weight",
+          "model.layers.9.mlp.up_proj.weight",
+          "model.layers.9.mlp.down_proj.weight",
+          "model.layers.10.self_attn.q_proj.weight",
+          "model.layers.10.self_attn.k_proj.weight",
+          "model.layers.10.self_attn.v_proj.weight",
+          "model.layers.10.self_attn.o_proj.weight",
+          "model.layers.10.mlp.gate_proj.weight",
+          "model.layers.10.mlp.up_proj.weight",
+          "model.layers.10.mlp.down_proj.weight",
+          "model.layers.11.self_attn.q_proj.weight",
+          "model.layers.11.self_attn.k_proj.weight",
+          "model.layers.11.self_attn.v_proj.weight",
+          "model.layers.11.self_attn.o_proj.weight",
+          "model.layers.11.mlp.gate_proj.weight",
+          "model.layers.11.mlp.up_proj.weight",
+          "model.layers.11.mlp.down_proj.weight",
+          "model.layers.12.self_attn.q_proj.weight",
+          "model.layers.12.self_attn.k_proj.weight",
+          "model.layers.12.self_attn.v_proj.weight",
+          "model.layers.12.self_attn.o_proj.weight",
+          "model.layers.12.mlp.gate_proj.weight",
+          "model.layers.12.mlp.up_proj.weight",
+          "model.layers.12.mlp.down_proj.weight",
+          "model.layers.13.self_attn.q_proj.weight",
+          "model.layers.13.self_attn.k_proj.weight",
+          "model.layers.13.self_attn.v_proj.weight",
+          "model.layers.13.self_attn.o_proj.weight",
+          "model.layers.13.mlp.gate_proj.weight",
+          "model.layers.13.mlp.up_proj.weight",
+          "model.layers.13.mlp.down_proj.weight",
+          "model.layers.14.self_attn.q_proj.weight",
+          "model.layers.14.self_attn.k_proj.weight",
+          "model.layers.14.self_attn.v_proj.weight",
+          "model.layers.14.self_attn.o_proj.weight",
+          "model.layers.14.mlp.gate_proj.weight",
+          "model.layers.14.mlp.up_proj.weight",
+          "model.layers.14.mlp.down_proj.weight",
+          "model.layers.15.self_attn.q_proj.weight",
+          "model.layers.15.self_attn.k_proj.weight",
+          "model.layers.15.self_attn.v_proj.weight",
+          "model.layers.15.self_attn.o_proj.weight",
+          "model.layers.15.mlp.gate_proj.weight",
+          "model.layers.15.mlp.up_proj.weight",
+          "model.layers.15.mlp.down_proj.weight"
+        ],
+        "skipped": [
+          {
+            "name": "lm_head.weight",
+            "reason": "embedding_or_output_head_shared_storage"
+          }
+        ]
+      },
+      "diagnostics": {
+        "wikitext": {
+          "completed": true,
+          "windows": 8,
+          "seconds": 6.059016600018367,
+          "peak_allocated_bytes": 3844818944
+        },
+        "arc": {
+          "completed": true,
+          "examples": 128,
+          "seconds": 17.846702400012873,
+          "peak_allocated_bytes": 2540864000
+        },
+        "gsm": {
+          "completed": true,
+          "examples": 64,
+          "seconds": 146.62494479992893,
+          "peak_allocated_bytes": 2601729536
+        }
+      }
+    },
+    "2": {
+      "arc_primary": {
+        "score": 0.2109375,
+        "ci95": [
+          0.140625,
+          0.2890625
+        ],
+        "n": 128
+      },
+      "arc_summed_secondary": {
+        "score": 0.1484375,
+        "ci95": [
+          0.09375,
+          0.2109375
+        ],
+        "n": 128
+      },
+      "gsm_exact_match": {
+        "score": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 64
+      },
+      "gsm_parse_invalid": 64,
+      "gsm_token_limit": 64,
+      "gsm_generated_tokens": 32768,
+      "wikitext": {
+        "ppl": 300834.17763312126,
+        "ci95": [
+          242261.70760369877,
+          367963.0350636515
+        ],
+        "nll_sum": 206572.0140399933,
+        "target_count": 16376,
+        "windows": 8
+      },
+      "parameter_bytes": 2471628800,
+      "quantization": {
+        "bits": 2,
+        "group_size": 128,
+        "rows_per_chunk": 128,
+        "group_axis": "input_features_last_dimension",
+        "zero_included_in_range": true,
+        "rounding": "ties_to_even_before_adding_zero_point",
+        "storage": "floating_point_fake_quantization",
+        "quantized_parameters": 973078528,
+        "total_unique_parameters": 1235814400,
+        "quantized_names": [
+          "model.layers.0.self_attn.q_proj.weight",
+          "model.layers.0.self_attn.k_proj.weight",
+          "model.layers.0.self_attn.v_proj.weight",
+          "model.layers.0.self_attn.o_proj.weight",
+          "model.layers.0.mlp.gate_proj.weight",
+          "model.layers.0.mlp.up_proj.weight",
+          "model.layers.0.mlp.down_proj.weight",
+          "model.layers.1.self_attn.q_proj.weight",
+          "model.layers.1.self_attn.k_proj.weight",
+          "model.layers.1.self_attn.v_proj.weight",
+          "model.layers.1.self_attn.o_proj.weight",
+          "model.layers.1.mlp.gate_proj.weight",
+          "model.layers.1.mlp.up_proj.weight",
+          "model.layers.1.mlp.down_proj.weight",
+          "model.layers.2.self_attn.q_proj.weight",
+          "model.layers.2.self_attn.k_proj.weight",
+          "model.layers.2.self_attn.v_proj.weight",
+          "model.layers.2.self_attn.o_proj.weight",
+          "model.layers.2.mlp.gate_proj.weight",
+          "model.layers.2.mlp.up_proj.weight",
+          "model.layers.2.mlp.down_proj.weight",
+          "model.layers.3.self_attn.q_proj.weight",
+          "model.layers.3.self_attn.k_proj.weight",
+          "model.layers.3.self_attn.v_proj.weight",
+          "model.layers.3.self_attn.o_proj.weight",
+          "model.layers.3.mlp.gate_proj.weight",
+          "model.layers.3.mlp.up_proj.weight",
+          "model.layers.3.mlp.down_proj.weight",
+          "model.layers.4.self_attn.q_proj.weight",
+          "model.layers.4.self_attn.k_proj.weight",
+          "model.layers.4.self_attn.v_proj.weight",
+          "model.layers.4.self_attn.o_proj.weight",
+          "model.layers.4.mlp.gate_proj.weight",
+          "model.layers.4.mlp.up_proj.weight",
+          "model.layers.4.mlp.down_proj.weight",
+          "model.layers.5.self_attn.q_proj.weight",
+          "model.layers.5.self_attn.k_proj.weight",
+          "model.layers.5.self_attn.v_proj.weight",
+          "model.layers.5.self_attn.o_proj.weight",
+          "model.layers.5.mlp.gate_proj.weight",
+          "model.layers.5.mlp.up_proj.weight",
+          "model.layers.5.mlp.down_proj.weight",
+          "model.layers.6.self_attn.q_proj.weight",
+          "model.layers.6.self_attn.k_proj.weight",
+          "model.layers.6.self_attn.v_proj.weight",
+          "model.layers.6.self_attn.o_proj.weight",
+          "model.layers.6.mlp.gate_proj.weight",
+          "model.layers.6.mlp.up_proj.weight",
+          "model.layers.6.mlp.down_proj.weight",
+          "model.layers.7.self_attn.q_proj.weight",
+          "model.layers.7.self_attn.k_proj.weight",
+          "model.layers.7.self_attn.v_proj.weight",
+          "model.layers.7.self_attn.o_proj.weight",
+          "model.layers.7.mlp.gate_proj.weight",
+          "model.layers.7.mlp.up_proj.weight",
+          "model.layers.7.mlp.down_proj.weight",
+          "model.layers.8.self_attn.q_proj.weight",
+          "model.layers.8.self_attn.k_proj.weight",
+          "model.layers.8.self_attn.v_proj.weight",
+          "model.layers.8.self_attn.o_proj.weight",
+          "model.layers.8.mlp.gate_proj.weight",
+          "model.layers.8.mlp.up_proj.weight",
+          "model.layers.8.mlp.down_proj.weight",
+          "model.layers.9.self_attn.q_proj.weight",
+          "model.layers.9.self_attn.k_proj.weight",
+          "model.layers.9.self_attn.v_proj.weight",
+          "model.layers.9.self_attn.o_proj.weight",
+          "model.layers.9.mlp.gate_proj.weight",
+          "model.layers.9.mlp.up_proj.weight",
+          "model.layers.9.mlp.down_proj.weight",
+          "model.layers.10.self_attn.q_proj.weight",
+          "model.layers.10.self_attn.k_proj.weight",
+          "model.layers.10.self_attn.v_proj.weight",
+          "model.layers.10.self_attn.o_proj.weight",
+          "model.layers.10.mlp.gate_proj.weight",
+          "model.layers.10.mlp.up_proj.weight",
+          "model.layers.10.mlp.down_proj.weight",
+          "model.layers.11.self_attn.q_proj.weight",
+          "model.layers.11.self_attn.k_proj.weight",
+          "model.layers.11.self_attn.v_proj.weight",
+          "model.layers.11.self_attn.o_proj.weight",
+          "model.layers.11.mlp.gate_proj.weight",
+          "model.layers.11.mlp.up_proj.weight",
+          "model.layers.11.mlp.down_proj.weight",
+          "model.layers.12.self_attn.q_proj.weight",
+          "model.layers.12.self_attn.k_proj.weight",
+          "model.layers.12.self_attn.v_proj.weight",
+          "model.layers.12.self_attn.o_proj.weight",
+          "model.layers.12.mlp.gate_proj.weight",
+          "model.layers.12.mlp.up_proj.weight",
+          "model.layers.12.mlp.down_proj.weight",
+          "model.layers.13.self_attn.q_proj.weight",
+          "model.layers.13.self_attn.k_proj.weight",
+          "model.layers.13.self_attn.v_proj.weight",
+          "model.layers.13.self_attn.o_proj.weight",
+          "model.layers.13.mlp.gate_proj.weight",
+          "model.layers.13.mlp.up_proj.weight",
+          "model.layers.13.mlp.down_proj.weight",
+          "model.layers.14.self_attn.q_proj.weight",
+          "model.layers.14.self_attn.k_proj.weight",
+          "model.layers.14.self_attn.v_proj.weight",
+          "model.layers.14.self_attn.o_proj.weight",
+          "model.layers.14.mlp.gate_proj.weight",
+          "model.layers.14.mlp.up_proj.weight",
+          "model.layers.14.mlp.down_proj.weight",
+          "model.layers.15.self_attn.q_proj.weight",
+          "model.layers.15.self_attn.k_proj.weight",
+          "model.layers.15.self_attn.v_proj.weight",
+          "model.layers.15.self_attn.o_proj.weight",
+          "model.layers.15.mlp.gate_proj.weight",
+          "model.layers.15.mlp.up_proj.weight",
+          "model.layers.15.mlp.down_proj.weight"
+        ],
+        "skipped": [
+          {
+            "name": "lm_head.weight",
+            "reason": "embedding_or_output_head_shared_storage"
+          }
+        ]
+      },
+      "diagnostics": {
+        "wikitext": {
+          "completed": true,
+          "windows": 8,
+          "seconds": 5.9922450999729335,
+          "peak_allocated_bytes": 3844818944
+        },
+        "arc": {
+          "completed": true,
+          "examples": 128,
+          "seconds": 17.921454799943604,
+          "peak_allocated_bytes": 2540864000
+        },
+        "gsm": {
+          "completed": true,
+          "examples": 64,
+          "seconds": 232.30669610004406,
+          "peak_allocated_bytes": 2604622336
+        }
+      }
+    }
+  },
+  "paired_comparisons": {
+    "4": {
+      "arc": {
+        "n": 128,
+        "baseline_correct": 56,
+        "quantized_correct": 53,
+        "baseline_score": 0.4375,
+        "quantized_score": 0.4140625,
+        "score_difference": -0.0234375,
+        "score_difference_ci95": [
+          -0.0859375,
+          0.0390625
+        ],
+        "correct_to_incorrect": 10,
+        "incorrect_to_correct": 7,
+        "both_correct": 46,
+        "both_incorrect": 65,
+        "canonical_prediction_disagreements": 23,
+        "recovery_percent": 94.64285714285714,
+        "recovery_ci95_percent": [
+          82.14285714285714,
+          109.43620844564241
+        ],
+        "zero_baseline_resamples": 0,
+        "recovery_guard_minimum_correct": 10,
+        "thresholds": {
+          "95": {
+            "point_below_threshold": true,
+            "interval_entirely_below_threshold": false,
+            "interpretation": "exploratory, no multiple-comparison correction; not an architectural/general breakpoint"
+          },
+          "90": {
+            "point_below_threshold": false,
+            "interval_entirely_below_threshold": false,
+            "interpretation": "exploratory, no multiple-comparison correction; not an architectural/general breakpoint"
+          }
+        }
+      },
+      "gsm": {
+        "n": 64,
+        "baseline_correct": 17,
+        "quantized_correct": 19,
+        "baseline_score": 0.265625,
+        "quantized_score": 0.296875,
+        "score_difference": 0.03125,
+        "score_difference_ci95": [
+          -0.09375,
+          0.15664062499999964
+        ],
+        "correct_to_incorrect": 8,
+        "incorrect_to_correct": 10,
+        "both_correct": 9,
+        "both_incorrect": 37,
+        "canonical_prediction_disagreements": 52,
+        "recovery_percent": 111.76470588235294,
+        "recovery_ci95_percent": [
+          69.23076923076923,
+          190.0
+        ],
+        "zero_baseline_resamples": 0,
+        "recovery_guard_minimum_correct": 10,
+        "thresholds": {
+          "95": {
+            "point_below_threshold": false,
+            "interval_entirely_below_threshold": false,
+            "interpretation": "exploratory, no multiple-comparison correction; not an architectural/general breakpoint"
+          },
+          "90": {
+            "point_below_threshold": false,
+            "interval_entirely_below_threshold": false,
+            "interpretation": "exploratory, no multiple-comparison correction; not an architectural/general breakpoint"
+          }
+        }
+      },
+      "wikitext": {
+        "n_windows": 8,
+        "target_count": 16376,
+        "baseline_ppl": 12.57456062887981,
+        "quantized_ppl": 15.93412515643109,
+        "ppl_ratio": 1.2671715240559114,
+        "ppl_ratio_ci95": [
+          1.238816454448247,
+          1.3032303888777386
+        ],
+        "bootstrap_unit": "paired non-overlapping 2048-token windows; exchangeable-block approximation, only eight windows, descriptive uncertainty"
+      }
+    },
+    "2": {
+      "arc": {
+        "n": 128,
+        "baseline_correct": 56,
+        "quantized_correct": 27,
+        "baseline_score": 0.4375,
+        "quantized_score": 0.2109375,
+        "score_difference": -0.2265625,
+        "score_difference_ci95": [
+          -0.3359375,
+          -0.1171875
+        ],
+        "correct_to_incorrect": 44,
+        "incorrect_to_correct": 15,
+        "both_correct": 12,
+        "both_incorrect": 57,
+        "canonical_prediction_disagreements": 87,
+        "recovery_percent": 48.214285714285715,
+        "recovery_ci95_percent": [
+          30.641744122471295,
+          70.45788770053476
+        ],
+        "zero_baseline_resamples": 0,
+        "recovery_guard_minimum_correct": 10,
+        "thresholds": {
+          "95": {
+            "point_below_threshold": true,
+            "interval_entirely_below_threshold": true,
+            "interpretation": "exploratory, no multiple-comparison correction; not an architectural/general breakpoint"
+          },
+          "90": {
+            "point_below_threshold": true,
+            "interval_entirely_below_threshold": true,
+            "interpretation": "exploratory, no multiple-comparison correction; not an architectural/general breakpoint"
+          }
+        }
+      },
+      "gsm": {
+        "n": 64,
+        "baseline_correct": 17,
+        "quantized_correct": 0,
+        "baseline_score": 0.265625,
+        "quantized_score": 0.0,
+        "score_difference": -0.265625,
+        "score_difference_ci95": [
+          -0.375,
+          -0.15625
+        ],
+        "correct_to_incorrect": 17,
+        "incorrect_to_correct": 0,
+        "both_correct": 0,
+        "both_incorrect": 47,
+        "canonical_prediction_disagreements": 38,
+        "recovery_percent": 0.0,
+        "recovery_ci95_percent": [
+          0.0,
+          0.0
+        ],
+        "zero_baseline_resamples": 0,
+        "recovery_guard_minimum_correct": 10,
+        "thresholds": {
+          "95": {
+            "point_below_threshold": true,
+            "interval_entirely_below_threshold": true,
+            "interpretation": "exploratory, no multiple-comparison correction; not an architectural/general breakpoint"
+          },
+          "90": {
+            "point_below_threshold": true,
+            "interval_entirely_below_threshold": true,
+            "interpretation": "exploratory, no multiple-comparison correction; not an architectural/general breakpoint"
+          }
+        }
+      },
+      "wikitext": {
+        "n_windows": 8,
+        "target_count": 16376,
+        "baseline_ppl": 12.57456062887981,
+        "quantized_ppl": 300834.17763312126,
+        "ppl_ratio": 23924.030947228457,
+        "ppl_ratio_ci95": [
+          21273.57098596758,
+          26631.23266145427
+        ],
+        "bootstrap_unit": "paired non-overlapping 2048-token windows; exchangeable-block approximation, only eight windows, descriptive uncertainty"
+      }
+    }
+  },
+  "limitations": [
+    "One 1B instruction-tuned checkpoint and two quantized precisions; formal 3B/six-precision E1 remains pending.",
+    "Small fixed test subsets, one dataset-sampling seed, no calibration and no repeated generations per example.",
+    "Custom ARC token-normalized raw continuation protocol; no claim of exact official/harness/Meta comparability.",
+    "GSM zero-shot strict numeric format and 512-token budget conflate reasoning, formatting and truncation; diagnostic rates are reported.",
+    "Percentile bootstrap intervals can degenerate at 0/1 observed scores; zero observed successes is not proof of zero population accuracy.",
+    "Recovery guard and 95/90 cutoffs are declared conventions; comparisons are exploratory and not adjusted for multiplicity.",
+    "Only eight non-overlapping adjacent WikiText windows; exchangeable-block bootstrap is approximate and descriptive.",
+    "This design cannot validate a PPL predictor, causal mechanism, architecture effect or universal quantization breakpoint.",
+    "FP16 fake quantization retains parameter storage; timings and memory are diagnostics, not real compression/speedup evidence.",
+    "AI-assisted code and wording require human review; no claim of sole unassisted implementation."
+  ],
+  "software_validation_before_inference": {
+    "tests": 77,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "software_validation": {
+    "tests": 79,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

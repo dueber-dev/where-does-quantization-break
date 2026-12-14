@@ -1,0 +1,8 @@
+{
+  "purpose": "Recorded-E1 numerical consistency checks, not reused GSM outcomes",
+  "e1_model_id": "meta-llama/Llama-3.2-3B-Instruct",
+  "e1_model_revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+  "e1_manifest_sha256": "33a07a4a3e59c6b2af6693cf2673bdd63d4310a2fc31c9dbf2939c56f72cca3a",
+  "pristine_model_sha256": "78d75962c50a9e0b43e9c3a9807e44c1b1f096fd9f9a6b9b67654212efa81566",
+  "rtn3_group128_model_sha256": "5e40744fa72e83200cfa6b07e7f005e37c473d83d7e58399e484f9a082458ac6"
+}

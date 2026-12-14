@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-12-14T01:05:08.388838+00:00",
+  "computational_sweep_complete": true,
+  "compact_predictions_verified": 800,
+  "window_records": 568,
+  "all_raw_and_executed_source_hashes_verified": true,
+  "current_original_checkpoint_shard_hashes_verified": true,
+  "independent_initial_states_match": true,
+  "excluded_weights_preserved": true,
+  "evaluation_state_preserved": true,
+  "e1_reference_pristine_and_group128_hashes_match": true,
+  "prior_inference_id_and_question_hash_overlap": 0,
+  "assistant_numeric_and_visual_inspection_complete": true,
+  "figures_inspected": [
+    "quality.png"
+  ],
+  "human_scientific_and_code_review_complete": false,
+  "human_annotations_complete": false,
+  "independent_second_inference_run_performed": false,
+  "git_actions_performed_by_assistant": false,
+  "completion_marker_note": "Automatic completion-status.json is historical; this later record adds assistant figure inspection, not human review."
+}

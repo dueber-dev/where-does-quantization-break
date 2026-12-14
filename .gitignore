@@ -1,0 +1,52 @@
+# Local environments and tool state
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+.cache/
+work/
+
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+hf_token*
+stored_tokens
+secrets/
+*.pem
+*.key
+credentials*.json
+
+# Model weights and dataset caches
+models/
+data/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.onnx
+
+# Local reading collection; commit metadata and notes instead
+literature/**/*.pdf
+literature/quarantine/
+
+# Experimental outputs are reviewed explicitly before git add -f
+results/raw/
+results/processed/
+results/figures/
+
+# Personal application and funding planning (preserved locally)
+/research/application-evidence.md
+/research/compute-options.md
+/research/study-roadmap-2026-12-13.md
+/research/e1b-group-size-proposal.md
+
+# Working research library and planning remain local; public docs are at root.
+/research/
+/literature/

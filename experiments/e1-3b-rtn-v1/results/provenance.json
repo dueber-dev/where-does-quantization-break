@@ -1,0 +1,36 @@
+{
+  "raw_jsonl_sha256": {
+    "2-arc.jsonl": "3b3172ac9aa0cb972a83ed972ff8d1081f436c4fc993b99ba1885e59174f51ce",
+    "2-gsm-batches.jsonl": "f05a1f06780bd0b113c831a18ed673702a357509fe6f25f88f7c45d038ac5205",
+    "2-gsm.jsonl": "02498bc2aaead42ebf43e99be119b092066733169e033c091cd1ecc5609f3569",
+    "2-wikitext.jsonl": "70352bb03ff45671c4dbf844c0283c2cf3701c15b5adcbbb4aab7934671f61e2",
+    "3-arc.jsonl": "8cd6d6da005f34deba77d1244ccc97a2908375a28708144e3df4783e936e72ec",
+    "3-gsm-batches.jsonl": "93b2477b260d5542d45844a6e3d51b91ffb8380d913ad354f412c9b8a0637a3b",
+    "3-gsm.jsonl": "6499d14ab81da0e8c7501526867021e0381f91a8a7a313eca0ad16ac42efbb61",
+    "3-wikitext.jsonl": "b71ede0954c46e0704b7f00b35d83eab44975ce139fbeff77b6a9ed27b76dacb",
+    "4-arc.jsonl": "d50c61857abbb820a84681b016cf1e83625c12cdfdddf10c851cbe49be318213",
+    "4-gsm-batches.jsonl": "171eaddef377dc6ef2fe16f5e8c1419ad979be935250ee6bcda03f4a6d3c9c33",
+    "4-gsm.jsonl": "19d2f7c331259ff198f29ecdbed030feaba2b1fd3a14a6369bedb600d466222e",
+    "4-wikitext.jsonl": "ad238c3eb9df0d4fc1dad6e4c95af01fa0c3afc7767e29f2d452ce2458fa78e1",
+    "6-arc.jsonl": "3819ad769d277f7965f38822e7e98a81238a08c040cebbf9328d25bdd608c177",
+    "6-gsm-batches.jsonl": "95e9ae5bfb6e0fe670b14da8e4eb22647076f8d9587756efcdf0be157b5272b8",
+    "6-gsm.jsonl": "961fca8e8d4d544ae39925edbebda2444c42ffc58a52701c33fe0646b1958e72",
+    "6-wikitext.jsonl": "931690d22bc70197878ec063cf636eb0f0b98de71dbb3c4ad8b288b1855a9d18",
+    "8-arc.jsonl": "4aa880075a88d15f661dd74a70bf13551668fda78c8643f83b3e754ed02b051e",
+    "8-gsm-batches.jsonl": "1cd8dc59628bfe234e45e9c5f0cf166f5071bb0861c17d61d44f116822e497fc",
+    "8-gsm.jsonl": "8b1fe5db8bab411562469702985de2abc7fe9b7f3e75f7cafbf3c28338c1434f",
+    "8-wikitext.jsonl": "90e5b492697432bbc0d237c269556ff8a4619e8318586fdf0e8b6425db1c0e84",
+    "fp16-arc.jsonl": "65aed37c782658b2cbde6caf216f93e1ee90917649b5d3035688e7a7652f4c15",
+    "fp16-gsm-batches.jsonl": "b639e0283db8385cf3ec4e2db167fb408e602c3569e9993d87eba440e1780490",
+    "fp16-gsm.jsonl": "40b6b4eb2754f27dec7932f36edaa0f6ac2bc0172283a0484f2653b60265ce17",
+    "fp16-wikitext.jsonl": "6894415ab5ac5ec883a3bb030617a1d53fe53287f0b4b0041267a87e501e5398"
+  },
+  "raw_run_json_sha256": "f20f35c3ea8b1b14088c2797a8b8c84d3d53b11a2697f8ac0c33ab82e2795a51",
+  "config_sha256": "3e360ca50cdbe3f54782ef2e19494d2d933d886cd747e15b83a481719321eaa7",
+  "manifest_sha256": "33a07a4a3e59c6b2af6693cf2673bdd63d4310a2fc31c9dbf2939c56f72cca3a",
+  "source_snapshots_saved_with_raw_run": true,
+  "checkpoint_sha256": {
+    "model-00001-of-00002.safetensors": "13cbd6d16e927a0c5bad54102514e6e18b4a47b3a6eb911e39d678d328d19f55",
+    "model-00002-of-00002.safetensors": "7b770216613ac5c34d7c54bdff1fa616bc4e338a9d0b20af6303e48c295ee23c"
+  }
+}

@@ -1,0 +1,2 @@
+# Preserve exact bytes: recorded source/result SHA-256 hashes include line endings.
+* -text

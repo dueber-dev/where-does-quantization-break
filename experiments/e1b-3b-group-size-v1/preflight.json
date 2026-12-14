@@ -1,0 +1,54 @@
+{
+  "started_utc": "2026-12-13T20:51:04.268653+00:00",
+  "source_sha256": "6b70447c1fac00396a5b8555f95cd351edb660fab5620161ee9492cff825127f",
+  "purpose": "Memory controls and two training-only timing prompts; no E1b test scoring or prompt optimization",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "physical_vram_bytes": 8518369280,
+  "checks": [
+    {
+      "label": "fp16",
+      "task": "2048_prefill_plus_cached_decode",
+      "peak_allocated_bytes": 7786110464
+    },
+    {
+      "label": "fp16",
+      "task": "controlled_ppl",
+      "targets": 2047,
+      "peak_allocated_bytes": 7559606272
+    },
+    {
+      "label": "g32",
+      "task": "conversion",
+      "peak_allocated_bytes": 6529440768
+    },
+    {
+      "label": "g32",
+      "task": "2048_prefill_plus_cached_decode",
+      "peak_allocated_bytes": 7786110464
+    },
+    {
+      "label": "g32",
+      "task": "controlled_ppl",
+      "targets": 2047,
+      "peak_allocated_bytes": 7559606272
+    },
+    {
+      "label": "g32",
+      "task": "training_timing",
+      "example_id": "train:0",
+      "max_new_tokens": 128,
+      "generated_tokens": 120,
+      "seconds": 5.126563100027852
+    },
+    {
+      "label": "g32",
+      "task": "training_timing",
+      "example_id": "train:1",
+      "max_new_tokens": 128,
+      "generated_tokens": 128,
+      "seconds": 5.537657500011846
+    }
+  ],
+  "passed": true,
+  "completed_utc": "2026-12-13T20:51:44.313336+00:00"
+}

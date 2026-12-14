@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "tests": 95,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "scope": "Original RTN/evaluation checks plus 32/64/128 scalar oracle, CUDA FP16 grouping, disjoint selection, label recovery, independent reconstruction-error checks and model diagnostic immutability",
+  "human_code_review": "pending",
+  "new_test_outcomes_evaluated": false
+}

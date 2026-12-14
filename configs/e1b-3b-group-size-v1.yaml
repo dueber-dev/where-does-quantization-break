@@ -1,0 +1,42 @@
+# E1b: new cohort, fixed 3-bit quantizer, group size as the intervention.
+experiment_id: e1b-3b-group-size-v1
+model_id: meta-llama/Llama-3.2-3B-Instruct
+model_revision: 0cb88a4f764b7a12671c53f0838cd831a0843b95
+dtype: float16
+variants: [fp16, g128, g64, g32]
+bits: 3
+group_sizes: {g128: 128, g64: 64, g32: 32}
+selection_seed: 20261213
+inference_seed: 20261210
+rows_per_chunk: 128
+attention_implementation: sdpa
+excluded_manifests:
+  - experiments/e1-3b-rtn-v1/manifest.json
+  - experiments/pilot-1b-rtn-v1/manifest.json
+gsm:
+  dataset: openai/gsm8k
+  revision: 740312add88f781978c0658806c59bc2815b9866
+  subset: main
+  split: test
+  n: 200
+  max_new_tokens: 1024
+  batch_size: 1
+  shots: 0
+  primary_score: strict_terminal_marker_numeric_exact_match
+wikitext:
+  dataset: Salesforce/wikitext
+  revision: b08601e04326c79dfdd32d625aee71d232d685c3
+  subset: wikitext-2-raw-v1
+  split: test
+  window_length: 2048
+  stride: 2048
+  lm_head_chunk_tokens: 32
+  policy: recompute_all_four_variants_no_cross_run_loss_reuse
+analysis:
+  seed: 20261213
+  paired_bootstrap_resamples: 1000
+  confidence_level: 0.95
+  minimum_baseline_correct_for_recovery: 10
+  primary_contrast: g32_minus_g128_gsm_accuracy
+  secondary_contrasts: [g64_minus_g128, each_quantized_group_vs_fp16]
+  interpretation: locally_prespecified_primary_contrast_descriptive_unadjusted_secondaries

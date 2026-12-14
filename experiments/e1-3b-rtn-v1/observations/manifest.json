@@ -1,0 +1,156 @@
+{
+  "experiment_id": "e1-3b-rtn-v1",
+  "source_run": "e1-3b-rtn-v1-424228f93ffc",
+  "kind": "public observation-level projection of recorded local raw JSONL",
+  "values_preserved": "All included values, generated completions and output token IDs are unchanged.",
+  "omitted": [
+    "copied benchmark prompts",
+    "input/context token IDs",
+    "ARC choice text",
+    "batch timing exports",
+    "run state and machine/controller logs",
+    "private source snapshots"
+  ],
+  "source_jsonl": {
+    "2-arc.jsonl": {
+      "sha256": "3b3172ac9aa0cb972a83ed972ff8d1081f436c4fc993b99ba1885e59174f51ce",
+      "rows": 1172,
+      "export": "arc.jsonl"
+    },
+    "2-gsm.jsonl": {
+      "sha256": "02498bc2aaead42ebf43e99be119b092066733169e033c091cd1ecc5609f3569",
+      "rows": 400,
+      "export": "gsm.jsonl"
+    },
+    "2-wikitext.jsonl": {
+      "sha256": "70352bb03ff45671c4dbf844c0283c2cf3701c15b5adcbbb4aab7934671f61e2",
+      "rows": 142,
+      "export": "wikitext.jsonl"
+    },
+    "3-arc.jsonl": {
+      "sha256": "8cd6d6da005f34deba77d1244ccc97a2908375a28708144e3df4783e936e72ec",
+      "rows": 1172,
+      "export": "arc.jsonl"
+    },
+    "3-gsm.jsonl": {
+      "sha256": "6499d14ab81da0e8c7501526867021e0381f91a8a7a313eca0ad16ac42efbb61",
+      "rows": 400,
+      "export": "gsm.jsonl"
+    },
+    "3-wikitext.jsonl": {
+      "sha256": "b71ede0954c46e0704b7f00b35d83eab44975ce139fbeff77b6a9ed27b76dacb",
+      "rows": 142,
+      "export": "wikitext.jsonl"
+    },
+    "4-arc.jsonl": {
+      "sha256": "d50c61857abbb820a84681b016cf1e83625c12cdfdddf10c851cbe49be318213",
+      "rows": 1172,
+      "export": "arc.jsonl"
+    },
+    "4-gsm.jsonl": {
+      "sha256": "19d2f7c331259ff198f29ecdbed030feaba2b1fd3a14a6369bedb600d466222e",
+      "rows": 400,
+      "export": "gsm.jsonl"
+    },
+    "4-wikitext.jsonl": {
+      "sha256": "ad238c3eb9df0d4fc1dad6e4c95af01fa0c3afc7767e29f2d452ce2458fa78e1",
+      "rows": 142,
+      "export": "wikitext.jsonl"
+    },
+    "6-arc.jsonl": {
+      "sha256": "3819ad769d277f7965f38822e7e98a81238a08c040cebbf9328d25bdd608c177",
+      "rows": 1172,
+      "export": "arc.jsonl"
+    },
+    "6-gsm.jsonl": {
+      "sha256": "961fca8e8d4d544ae39925edbebda2444c42ffc58a52701c33fe0646b1958e72",
+      "rows": 400,
+      "export": "gsm.jsonl"
+    },
+    "6-wikitext.jsonl": {
+      "sha256": "931690d22bc70197878ec063cf636eb0f0b98de71dbb3c4ad8b288b1855a9d18",
+      "rows": 142,
+      "export": "wikitext.jsonl"
+    },
+    "8-arc.jsonl": {
+      "sha256": "4aa880075a88d15f661dd74a70bf13551668fda78c8643f83b3e754ed02b051e",
+      "rows": 1172,
+      "export": "arc.jsonl"
+    },
+    "8-gsm.jsonl": {
+      "sha256": "8b1fe5db8bab411562469702985de2abc7fe9b7f3e75f7cafbf3c28338c1434f",
+      "rows": 400,
+      "export": "gsm.jsonl"
+    },
+    "8-wikitext.jsonl": {
+      "sha256": "90e5b492697432bbc0d237c269556ff8a4619e8318586fdf0e8b6425db1c0e84",
+      "rows": 142,
+      "export": "wikitext.jsonl"
+    },
+    "fp16-arc.jsonl": {
+      "sha256": "65aed37c782658b2cbde6caf216f93e1ee90917649b5d3035688e7a7652f4c15",
+      "rows": 1172,
+      "export": "arc.jsonl"
+    },
+    "fp16-gsm.jsonl": {
+      "sha256": "40b6b4eb2754f27dec7932f36edaa0f6ac2bc0172283a0484f2653b60265ce17",
+      "rows": 400,
+      "export": "gsm.jsonl"
+    },
+    "fp16-wikitext.jsonl": {
+      "sha256": "6894415ab5ac5ec883a3bb030617a1d53fe53287f0b4b0041267a87e501e5398",
+      "rows": 142,
+      "export": "wikitext.jsonl"
+    }
+  },
+  "exports": {
+    "arc.jsonl": {
+      "sha256": "e62b5f6941d85efb75f7dcd78bbd712623e33125e70c5a6b7b407ae302d849cf",
+      "rows": 7032,
+      "fields": [
+        "variant",
+        "example_id",
+        "row_index",
+        "question_sha256",
+        "gold",
+        "prediction",
+        "correct",
+        "sum_score_prediction",
+        "sum_score_correct",
+        "option_scores"
+      ]
+    },
+    "gsm.jsonl": {
+      "sha256": "ed5626136b29b99948b338dbd4964d02195f5e7484dec575010d8487422a8c92",
+      "rows": 2400,
+      "fields": [
+        "variant",
+        "example_id",
+        "row_index",
+        "question_sha256",
+        "gold",
+        "prediction",
+        "correct",
+        "parse_valid",
+        "termination",
+        "generated_tokens",
+        "batch_id",
+        "output_token_ids",
+        "completion"
+      ]
+    },
+    "wikitext.jsonl": {
+      "sha256": "3bd1d82665e73111326e9a4aab7939131d6c6486d822b1fc300e7c602c006677",
+      "rows": 852,
+      "fields": [
+        "variant",
+        "window_id",
+        "start",
+        "nll_sum",
+        "target_count"
+      ]
+    }
+  },
+  "provenance_sha256": "3c8e075b01125da6d9cd975495404a92b7c1c74b73bd915cfd9de141f652fb74",
+  "export_script_sha256": "8c6df6af80e4604f9c11ec1470c006c0f04f288dd75c7c603b1d6019242a2dbd"
+}

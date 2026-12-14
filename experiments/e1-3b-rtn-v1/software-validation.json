@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "tests": 82,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "scope": "RTN scalar oracle/device/edge cases, exact numeric parsing, causal token alignment, paired arithmetic, atomic observation recovery/conflict/missing/nonfinite cases",
+  "full_inference_rerun": false,
+  "human_code_review": "pending"
+}

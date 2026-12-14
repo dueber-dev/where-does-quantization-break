@@ -1,0 +1,33 @@
+{
+  "before_inference": {
+    "tests": 77,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "final_after_numeric_audit": {
+    "tests": 79,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "final_test_source_sha256": {
+    "tests/test_rtn.py": "2dc7a13f17751cf1d41bbee5511af4a96f4c03800980221991cc2f2b10886ba7",
+    "tests/test_metrics.py": "b922884a348d6746e13acc066007cee5c8fef6787af696e186ba1093bb2ab156",
+    "src/quantization/rtn.py": "434c0ed7fb6c9b62311a68803bab2a24522ef266aff7f0862ba6310e5cf00dfe",
+    "src/evaluation/benchmarks.py": "09360c5fd4492e4546bbfd19a01bb2d014fb3052c0c3a3886c4560063420af11",
+    "src/evaluation/scoring.py": "90ab81624abaa3d41ae48c2529efb80ed64f0153a13b8de9cb17bbc64630c7c6",
+    "src/analysis/paired.py": "ca4e244fdfd70fc50f6dc025c298c92f75b061e075839aeadc74ab23d5e51469"
+  },
+  "real_model_ppl_integration": {
+    "targets": 63,
+    "optimized_nll_sum": 228.64627790579107,
+    "direct_nll_sum": 228.64627790579107,
+    "passed": true
+  },
+  "local_raw_junit": [
+    "results/raw/pilot-unit-tests.xml",
+    "results/raw/pilot-unit-tests-final.xml"
+  ],
+  "human_review": "pending; raw JUnit hostname excluded from this artifact"
+}

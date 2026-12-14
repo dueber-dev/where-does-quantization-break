@@ -1,0 +1,21 @@
+{
+  "raw_jsonl_sha256": {
+    "2-arc.jsonl": "00acf333877773a325c99a63c0090612874d3be9cec36696b49c1e928432beb3",
+    "2-gsm-batches.jsonl": "762eca8d108e4fbc11af4c94da84de40e05d4a9dfc1ec85cb5b7ab0189cb29da",
+    "2-gsm.jsonl": "4af6826d0b875e9806d2fe91ee348f1787c8d941d3e1a60f9aaccecf343cacde",
+    "2-wikitext.jsonl": "8f984453a0c51df61aa3e50eba3b1cee56ca764f506e889ae4034ffd1168e9cf",
+    "4-arc.jsonl": "0f748ecf45c341f179d1bdb91f0e5c3824330694084afaf20e7576aa3c45b7a3",
+    "4-gsm-batches.jsonl": "2069e230e4c1f0e0de981a362a8dadfe00c0d410f86bda18254a25f4134d20e3",
+    "4-gsm.jsonl": "649f34d5eafc614de530b028439730f8a488348d80f5b931b5e806902efbc8e4",
+    "4-wikitext.jsonl": "17784f967afbf2b823af969d7b306298d78edd47d4a81a7edf4eb4325a92fdaf",
+    "fp16-arc.jsonl": "d66ddb429265b3f6d5a7d9680edacaf6021901569ab413605a91da123845f35a",
+    "fp16-gsm-batches.jsonl": "1b2d8e3c83e73c27bfd36a8545ecab0930c7b8060eceeb61eda0709c0879930a",
+    "fp16-gsm.jsonl": "afe53b8885a8dcefb56919dfcbe936f91c2eecdcb10b4afc19f4ad1e1e65a8d0",
+    "fp16-wikitext.jsonl": "1cce606045d70173daa1b96e0c69805cd7f532a989e7d8c4bd14ad69d7845c5c"
+  },
+  "raw_run_json_sha256": "6ec54239cc7c4444ccaf80d8d46b64d1abc1f0e1be8cd844e4662d2c95b54d9e",
+  "config_sha256": "ef9d02ff59a38dc0cf95b0e7e4a770d4dd89bdb98e18a4bf4fe29c5168f7a9e2",
+  "manifest_sha256": "96cfb9c64b2b7d227c7e121ef90c3d6544362680b91ebf591ae654c44d377409",
+  "source_snapshots_saved_with_raw_run": true,
+  "checkpoint_sha256": "1ff795ff6a07e6a68085d206fb84417da2f083f68391c2843cd2b8ac6df8538f"
+}
